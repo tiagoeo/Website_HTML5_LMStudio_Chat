@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>>Chat LM Studio</title>
+</head>
+<body>
+    <h1>Resposta do LM Studio</h1>
+    <pre id="output">Carregando...</pre>
+
+<script>
+    const API_URL = "http://localhost:1234/v1/chat/completions";
+
+    const messages = [
+      { role: "system", content: "Você é um assistente útil e direto." },
+      { role: "user", content: "Olá! O que você pode fazer?" }
+    ];
+
+    async function chamarAPI() {
+      try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "google/gemma-3n-e4b",
+                messages: messages,
+                temperature: 0.3
+            })
+        });
+
+        const data = await response.json();
+        const reply = data.choices[0].message.content;
+
+        document.getElementById("output").textContent = reply;
+
+        } catch (error) {
+            console.error("Erro:", error);
+            document.getElementById("output").textContent = "Erro ao chamar a API";
+        }
+    }
+
+    // Chama a API
+    chamarAPI();
+</script>
+    
+</body>
+</html>

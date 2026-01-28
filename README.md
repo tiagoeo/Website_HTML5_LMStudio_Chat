@@ -1,2 +1,33 @@
-# Website_HTML5_LMStudio_Chat
-Chat web responsivo para conversar com modelos locais do LMStudio, com configurações e envio.
+<hr><h2 align="left">SOBRE</h2>
+<p align="left">
+    Este projeto é uma interface web simples para conversar com modelos de linguagem rodando localmente via LM Studio.
+</p>
+
+<hr><h2 align="left">FUNCIONALIDADES</h2>
+
+*  Configuração do modelo, temperatura e prompt de sistema;
+*  Chat com histórico de mensagens;
+*  Botões para enviar e limpar chat;
+*  Layout responsivo e ajustável a diferentes telas.
+
+<hr><h2 align="left"> PRÉ-REQUISITOS (LM Studio)</h2>
+
+*  LM Studio em execução;
+*  API local ativa em http://localhost:1234;
+*  CORS habilitado no LM Studio.
+
+<hr><h2 align="left">LINGUAGENS E FERRAMENTAS</h2>
+<p align="center">
+    <a href="https://git-scm.com/" target="_blank" rel="noreferrer">
+        <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/>
+    </a>
+    <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> 
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/>
+    </a>
+    <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> 
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/>
+    </a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> 
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> 
+    </a>
+</p>
