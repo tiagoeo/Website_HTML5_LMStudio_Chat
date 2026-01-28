@@ -20,6 +20,15 @@ body {
 }
 
 /* CONFIGURAÇÕES */
+.config input, .config textarea {
+    padding: 4px;
+    font-size: 13px;
+}
+
+.config textarea {
+    min-height: 70px;
+}
+
 .config {
     width: 280px;
     background: #e4e4e7;
@@ -28,6 +37,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .config h2 {
@@ -62,6 +72,7 @@ textarea {
     flex-direction: column;
     padding: 15px;
     gap: 10px;
+    min-height: 400px;
 }
 
 .messages {
@@ -79,27 +90,28 @@ textarea {
     border-radius: 8px;
     max-width: 80%;
     font-size: 14px;
-    line-height: 1.4;
 }
 
 .user {
     background: #dbeafe;
-    align-self: flex-end;
+    margin-left: auto;
 }
 
 .assistant {
     background: #e5e7eb;
-    align-self: flex-start;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #a1a1aa;
+    font-size: 13px;
 }
 
 .input-area {
     display: flex;
     gap: 10px;
-}
-
-.input-area textarea {
-    flex: 1;
-    min-height: 60px;
 }
 
 button {
@@ -112,10 +124,28 @@ button {
     color: #fafafa;
 }
 
-button.secondary {
+button:disabled {
     background: #71717a;
+    cursor: not-allowed;
 }
 
-button:hover {
-    opacity: 0.9;
+.prefix {
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .config {
+        width: 100%;
+    }
+
+    .chat {
+        width: 100%;
+        min-height: 300px;
+    }
 }

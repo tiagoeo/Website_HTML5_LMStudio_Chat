@@ -10,7 +10,7 @@
     <div class="container">
         <!-- CONFIGURAÇÕES -->
         <div class="config">
-            <h2>Configurações</h2>
+            <h2>⚙️ Configurações</h2>
 
             <div>
                 <label>Modelo</label>
@@ -27,7 +27,7 @@
                 <textarea id="systemPrompt">Você é um assistente útil e direto.</textarea>
             </div>
 
-            <button class="secondary" onclick="limparChat()">Limpar chat</button>
+            <button class="secondary" onclick="limparChat()">🧹 Limpar chat</button>
         </div>
 
         <!-- CHAT -->
@@ -36,7 +36,7 @@
 
             <div class="input-area">
                 <textarea id="userInput" placeholder="Digite sua mensagem..."></textarea>
-                <button onclick="enviarMensagem()">Enviar</button>
+                <button onclick="enviarMensagem()">➡️ Enviar</button>
             </div>
         </div>
     </div>
@@ -44,13 +44,27 @@
     <script>
         const API_URL = "http://localhost:1234/v1/chat/completions";
         let chatMessages = [];
+        let emExecucao = false;
 
-        function adicionarMensagem(texto, classe) {
+        function adicionarMensagem(texto, classe, prefixo = "") {
             const div = document.createElement("div");
             div.className = `message ${classe}`;
-            div.textContent = texto;
+
+            if (prefixo) {
+                const spanPrefix = document.createElement("span");
+                spanPrefix.className = "prefix";
+                spanPrefix.textContent = prefixo;
+                div.appendChild(spanPrefix);
+            }
+
+            const spanText = document.createElement("span");
+            spanText.textContent = texto;
+            div.appendChild(spanText);
+
             document.getElementById("messages").appendChild(div);
             div.scrollIntoView({ behavior: "smooth" });
+
+            return spanText;
         }
 
         function limparChat() {
@@ -64,12 +78,18 @@
             let input = document.getElementById("userInput");
             let texto = input.value.trim();
 
-            if (!texto) return;
+            if (!texto) {
+                emExecucao = false;
+                botao.disabled = false;
+                return;
+            }
 
             input.value = "";
-            adicionarMensagem(texto, "user");
+            adicionarMensagem(texto, "user", "Você:");
 
             chatMessages.push({ role: "user", content: texto });
+
+            const loadingMsg = adicionarMensagem("⏳ Aguardando resposta...", "assistant", "IA:");
 
             let systemPrompt = document.getElementById("systemPrompt").value;
             let model = document.getElementById("model").value;
@@ -92,13 +112,15 @@
                 let data = await response.json();
                 let reply = data.choices[0].message.content;
 
+                loadingMsg.textContent = reply;
                 chatMessages.push({ role: "assistant", content: reply });
-                adicionarMensagem(reply, "assistant");
 
             } catch (err) {
-                adicionarMensagem("Erro ao chamar a API.", "assistant");
+                loadingMsg.textContent = "❌ Erro ao chamar a API.";
                 console.error(err);
             }
+            emExecucao = false;
+            botao.disabled = false;
         }
     </script>
 </body>
