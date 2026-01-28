@@ -3,48 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
     <title>>Chat LM Studio</title>
 </head>
 <body>
-    <h1>Resposta do LM Studio</h1>
-    <pre id="output">Carregando...</pre>
+    <div class="container">
+        <!-- CONFIGURAÇÕES -->
+        <div class="config">
+            <h2>Configurações</h2>
 
-<script>
-    const API_URL = "http://localhost:1234/v1/chat/completions";
+            <div>
+                <label>Modelo</label>
+                <input id="model" value="google/gemma-3n-e4b" />
+            </div>
 
-    const messages = [
-      { role: "system", content: "Você é um assistente útil e direto." },
-      { role: "user", content: "Olá! O que você pode fazer?" }
-    ];
+            <div>
+                <label>Temperatura</label>
+                <input id="temperature" type="number" step="0.1" value="0.7" />
+            </div>
 
-    async function chamarAPI() {
-      try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                model: "google/gemma-3n-e4b",
-                messages: messages,
-                temperature: 0.3
-            })
-        });
+            <div>
+                <label>Prompt do Sistema</label>
+                <textarea id="systemPrompt">Você é um assistente útil e direto.</textarea>
+            </div>
 
-        const data = await response.json();
-        const reply = data.choices[0].message.content;
+            <button class="secondary" onclick="limparChat()">Limpar chat</button>
+        </div>
 
-        document.getElementById("output").textContent = reply;
+        <!-- CHAT -->
+        <div class="chat">
+            <div id="messages" class="messages"></div>
 
-        } catch (error) {
-            console.error("Erro:", error);
-            document.getElementById("output").textContent = "Erro ao chamar a API";
+            <div class="input-area">
+                <textarea id="userInput" placeholder="Digite sua mensagem..."></textarea>
+                <button onclick="enviarMensagem()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:1234/v1/chat/completions";
+        let chatMessages = [];
+
+        function adicionarMensagem(texto, classe) {
+            const div = document.createElement("div");
+            div.className = `message ${classe}`;
+            div.textContent = texto;
+            document.getElementById("messages").appendChild(div);
+            div.scrollIntoView({ behavior: "smooth" });
         }
-    }
 
-    // Chama a API
-    chamarAPI();
-</script>
-    
+        function limparChat() {
+            chatMessages = [];
+            document.getElementById("messages").innerHTML = "";
+        }
+
+
+
+        async function enviarMensagem() {
+            let input = document.getElementById("userInput");
+            let texto = input.value.trim();
+
+            if (!texto) return;
+
+            input.value = "";
+            adicionarMensagem(texto, "user");
+
+            chatMessages.push({ role: "user", content: texto });
+
+            let systemPrompt = document.getElementById("systemPrompt").value;
+            let model = document.getElementById("model").value;
+            let temperature = parseFloat(document.getElementById("temperature").value);
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                    model,
+                    temperature,
+                    messages: [
+                        { role: "system", content: systemPrompt },
+                        ...chatMessages
+                        ]
+                    })
+                });
+
+                let data = await response.json();
+                let reply = data.choices[0].message.content;
+
+                chatMessages.push({ role: "assistant", content: reply });
+                adicionarMensagem(reply, "assistant");
+
+            } catch (err) {
+                adicionarMensagem("Erro ao chamar a API.", "assistant");
+                console.error(err);
+            }
+        }
+    </script>
 </body>
 </html>

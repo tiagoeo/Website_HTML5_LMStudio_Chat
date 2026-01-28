@@ -13,7 +13,7 @@
 <hr><h2 align="left"> PRÉ-REQUISITOS (LM Studio)</h2>
 
 *  LM Studio em execução;
-*  API local ativa em http://localhost:1234;
+*  API local ativa em `http://localhost:1234`;
 *  CORS habilitado no LM Studio.
 
 <hr><h2 align="left">LINGUAGENS E FERRAMENTAS</h2>
